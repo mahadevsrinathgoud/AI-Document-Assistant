@@ -1,334 +1,113 @@
-\# 🤖 AI Document Knowledge Assistant
+# 🤖 AI Document Knowledge Assistant
 
+An AI-powered PDF chatbot built using **Generative AI, Retrieval-Augmented Generation (RAG), FAISS, and Google Gemini**.
 
+Upload your PDF documents and ask questions in natural language. The assistant retrieves relevant information from your documents and generates contextual answers.
 
-An AI-powered document question-answering application that allows users to upload PDF documents and ask questions using Natural Language. Built using \*\*Generative AI, Retrieval-Augmented Generation (RAG), Sentence Transformers, and FAISS\*\*.
+## 🚀 Live Demo
 
+**[👉 Try AI Document Assistant](https://ai-document-assistant-d3fc4udup8ztsgefisxpct.streamlit.app/)**
 
+## ✨ Features
 
-The application extracts information from uploaded PDFs, retrieves relevant document sections, and generates contextual answers using Google Gemini or a locally hosted Ollama model.
+- Upload and process PDF documents.
+- Extract and split PDF text into chunks.
+- Generate semantic embeddings using Sentence Transformers.
+- Store and retrieve document embeddings using FAISS.
+- Ask questions using natural language.
+- Generate contextual answers using Google Gemini.
+- Display relevant source references.
 
+## 🛠️ Technologies Used
 
+- Python
+- Streamlit
+- Google Gemini API
+- LangChain concepts / RAG architecture
+- Sentence Transformers
+- FAISS
+- PyMuPDF
+- NumPy
 
-\## 🚀 Features
+## 🧠 How It Works
 
+1. Upload a PDF document.
+2. Extract text from the PDF.
+3. Split text into smaller chunks.
+4. Convert chunks into vector embeddings.
+5. Store embeddings in FAISS.
+6. Retrieve relevant chunks based on the user's question.
+7. Send the retrieved context to Gemini.
+8. Generate an answer based on the document.
 
-
-\- \*\*PDF Upload:\*\* Upload PDF documents directly through the application.
-
-\- \*\*Text Extraction:\*\* Extract text from PDF pages using PyMuPDF.
-
-\- \*\*Text Chunking:\*\* Divide documents into smaller chunks for efficient retrieval.
-
-\- \*\*Text Embeddings:\*\* Generate semantic embeddings using Sentence Transformers.
-
-\- \*\*Vector Database:\*\* Store and search document embeddings using FAISS.
-
-\- \*\*Semantic Search:\*\* Retrieve relevant document sections based on user questions.
-
-\- \*\*AI-Powered Answers:\*\* Generate contextual responses using Google Gemini or Ollama.
-
-\- \*\*Source References:\*\* Display the relevant PDF page numbers and retrieved text.
-
-\- \*\*Interactive Chat Interface:\*\* Ask multiple questions about uploaded documents.
-
-
-
-\## 🛠️ Technologies Used
-
-
-
-| Technology | Purpose |
-
-|---|---|
-
-| Python | Backend programming |
-
-| Streamlit | Web application interface |
-
-| Google Gemini API | Cloud-based AI responses |
-
-| Ollama | Local LLM integration |
-
-| Sentence Transformers | Text embeddings |
-
-| FAISS | Vector similarity search |
-
-| PyMuPDF | PDF text extraction |
-
-| NumPy | Numerical operations |
-
-
-
-\## 🧠 RAG Architecture
-
-
-
-The application follows a Retrieval-Augmented Generation pipeline.
-
-
-
-1\. \*\*Document Upload:\*\* User uploads a PDF.
-
-2\. \*\*Text Extraction:\*\* Extract document content using PyMuPDF.
-
-3\. \*\*Text Chunking:\*\* Split extracted content into smaller chunks.
-
-4\. \*\*Embedding Generation:\*\* Convert chunks into numerical vectors using Sentence Transformers.
-
-5\. \*\*Vector Storage:\*\* Store embeddings in a FAISS index.
-
-6\. \*\*Semantic Retrieval:\*\* Convert the user's question into an embedding and retrieve relevant chunks.
-
-7\. \*\*Context Preparation:\*\* Pass retrieved document content to the language model.
-
-8\. \*\*Answer Generation:\*\* Gemini or Ollama generates an answer using the retrieved context.
-
-9\. \*\*Source Display:\*\* Show relevant document pages to the user.
-
-
-
-\## 📂 Project Structure
-
-
+## 📂 Project Structure
 
 ```text
-
 AI-Document-Assistant/
-
-│
-
 ├── app.py
-
 ├── rag.py
-
 ├── requirements.txt
-
 ├── README.md
-
-├── .env
-
-├── .gitignore
-
-│
-
-└── uploads/
-
+└── .gitignore
 ```
 
+## 💻 Run Locally
 
-
-\## ⚙️ Installation and Setup
-
-
-
-\### 1. Clone the Repository
-
-
+Clone the repository:
 
 ```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
-```
-
-
-
-```bash
-
+git clone https://github.com/mahadevsrinathgoud/AI-Document-Assistant.git
 cd AI-Document-Assistant
-
 ```
 
-
-
-\### 2. Create a Virtual Environment
-
-
+Create a virtual environment:
 
 ```bash
-
 python -m venv venv
-
 ```
 
-
-
-Activate it on Windows PowerShell:
-
-
-
-```powershell
-
-.\\venv\\Scripts\\Activate.ps1
-
-```
-
-
-
-\### 3. Install Dependencies
-
-
+Activate it on Windows:
 
 ```bash
-
-pip install -r requirements.txt
-
+venv\Scripts\activate
 ```
 
+Install dependencies:
 
+```bash
+pip install -r requirements.txt
+```
 
-\### 4. Configure Environment Variables
-
-
-
-Create a `.env` file in the project root:
-
-
+Create a `.env` file:
 
 ```env
-
-GEMINI\_API\_KEY=your\_gemini\_api\_key
-
-GEMINI\_MODEL=gemini-3.5-flash-lite
-
-OLLAMA\_MODEL=qwen2.5:3b
-
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+OLLAMA_MODEL=qwen2.5:3b
 ```
 
-
-
-Get your Gemini API key:
-
-
-
-https://aistudio.google.com/apikey
-
-
-
-\*\*Important:\*\* Never upload your API key or `.env` file to GitHub.
-
-
-
-\### 5. Run the Application
-
-
+Run the application:
 
 ```bash
-
 streamlit run app.py
-
 ```
 
+## 🔐 API Key Security
 
+Never commit your Gemini API key to GitHub. Store it in your local `.env` file or Streamlit Cloud Secrets.
 
-Open the application:
+## 🌐 Deployment
 
+Deployed using Streamlit Community Cloud.
 
+**Live Application:** https://ai-document-assistant-d3fc4udup8ztsgefisxpct.streamlit.app/
 
-http://localhost:8501
+## 👨‍💻 Author
 
+**Mahadev Srinath Goud**
 
+- GitHub: [mahadevsrinathgoud](https://github.com/mahadevsrinathgoud)
 
-\## 🤖 Supported AI Providers
+---
 
-
-
-\### Google Gemini
-
-Uses the Google Gemini API to generate intelligent answers based on retrieved PDF content.
-
-
-
-\### Ollama
-
-Supports locally running language models through Ollama.
-
-
-
-Example:
-
-
-
-```bash
-
-ollama pull qwen2.5:3b
-
-```
-
-
-
-Start Ollama and select it in the application.
-
-
-
-\*Note: Ollama requires a locally running Ollama service. It is not directly available from a cloud-hosted Streamlit application unless separately configured.\*
-
-
-
-\## 🌐 Deployment
-
-
-
-The application can be deployed using Streamlit Community Cloud.
-
-
-
-1\. Push the project to GitHub.
-
-2\. Visit https://share.streamlit.io/
-
-3\. Connect your GitHub repository.
-
-4\. Select `app.py` as the main application file.
-
-5\. Add your Gemini API key and model name under Streamlit app Secrets.
-
-6\. Deploy the application.
-
-
-
-\## 🔮 Future Enhancements
-
-
-
-\- Automatic PDF summarization.
-
-\- Support for multiple PDF documents.
-
-\- Chat history and conversation management.
-
-\- Document comparison.
-
-\- OCR support for scanned PDFs.
-
-\- Multimodal document understanding.
-
-\- Improved retrieval and reranking.
-
-\- Persistent vector database storage.
-
-
-
-\## 👨‍💻 Author
-
-
-
-\*\*Mahadev Srinath Goud\*\*
-
-
-
-Full Stack Developer | AI \& Generative AI Enthusiast
-
-
-
-\- GitHub: https://github.com/mahadevsrinathgoud
-
-
-
-\---
-
-
-
-⭐ If you find this project useful, consider giving it a star!
-
+⭐ If you find this project useful, consider giving the repository a star!
